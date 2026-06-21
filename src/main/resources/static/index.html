@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Support - Task Management System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <h2>IT Support</h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-tab="dashboard">
+                        <a href="#dashboard">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-tab="tasks">
+                        <a href="#tasks">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                            <span>Tasks</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-tab="users">
+                        <a href="#users">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <span>Users</span>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-tab="timeline">
+                        <a href="#timeline">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                            <span>Timeline Logs</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <span class="status-dot online"></span>
+                    <span>System Status: Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Topbar Header -->
+            <header class="topbar">
+                <div class="page-title-section">
+                    <h1 id="current-page-title">Dashboard</h1>
+                    <p class="subtitle" id="current-page-subtitle">Welcome to your IT support command center.</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="date-display" id="date-display">June 21, 2026</div>
+                    <div class="user-badge">
+                        <div class="avatar" id="current-user-avatar">SA</div>
+                        <div class="user-info">
+                            <span class="name">Support Agent</span>
+                            <span class="role">Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Tab View -->
+            <section id="dashboard-tab" class="tab-content active">
+                <!-- Overview Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card total-tasks">
+                        <div class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        </div>
+                        <div class="stat-details">
+                            <span class="label">Total Support Tasks</span>
+                            <h3 id="stat-total-tasks">0</h3>
+                        </div>
+                        <div class="glow-bg"></div>
+                    </div>
+                    <div class="stat-card open-tasks">
+                        <div class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                        </div>
+                        <div class="stat-details">
+                            <span class="label">Open / New Tasks</span>
+                            <h3 id="stat-open-tasks">0</h3>
+                        </div>
+                        <div class="glow-bg"></div>
+                    </div>
+                    <div class="stat-card progress-tasks">
+                        <div class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                        </div>
+                        <div class="stat-details">
+                            <span class="label">In Progress</span>
+                            <h3 id="stat-progress-tasks">0</h3>
+                        </div>
+                        <div class="glow-bg"></div>
+                    </div>
+                    <div class="stat-card completed-tasks">
+                        <div class="stat-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <div class="stat-details">
+                            <span class="label">Completed Tasks</span>
+                            <h3 id="stat-completed-tasks">0</h3>
+                        </div>
+                        <div class="glow-bg"></div>
+                    </div>
+                </div>
+
+                <div class="dashboard-layout">
+                    <!-- Recent Tasks Panel -->
+                    <div class="dashboard-panel panel-large">
+                        <div class="panel-header">
+                            <h3>High Priority Tasks</h3>
+                            <button class="btn btn-outline btn-small" id="dash-view-all-tasks">View All</button>
+                        </div>
+                        <div class="panel-body">
+                            <div class="recent-tasks-list" id="dash-high-priority-tasks">
+                                <div class="empty-state">
+                                    <p>No high priority tasks available.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Activity Feed -->
+                    <div class="dashboard-panel panel-small">
+                        <div class="panel-header">
+                            <h3>Recent Logs</h3>
+                            <button class="btn btn-outline btn-small" id="dash-view-all-logs">View Logs</button>
+                        </div>
+                        <div class="panel-body">
+                            <div class="activity-timeline" id="dash-recent-logs">
+                                <div class="empty-state">
+                                    <p>No recent activity logs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks Tab View -->
+            <section id="tasks-tab" class="tab-content">
+                <div class="view-controls">
+                    <div class="search-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="task-search-input" placeholder="Search tasks by title or details...">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <select id="task-filter-status" class="select-input">
+                            <option value="ALL">All Statuses</option>
+                            <option value="OPEN">Open</option>
+                            <option value="IN_PROGRESS">In Progress</option>
+                            <option value="COMPLETED">Completed</option>
+                        </select>
+                        <select id="task-filter-priority" class="select-input">
+                            <option value="ALL">All Priorities</option>
+                            <option value="HIGH">High</option>
+                            <option value="MEDIUM">Medium</option>
+                            <option value="LOW">Low</option>
+                        </select>
+                        <button class="btn btn-primary" id="btn-create-task">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            <span>Create Task</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kanban-style Task Columns / Sleek Cards List -->
+                <div class="tasks-board-view">
+                    <div class="task-column column-open">
+                        <div class="column-header">
+                            <span class="column-badge">Open</span>
+                            <span class="column-count" id="count-col-open">0</span>
+                        </div>
+                        <div class="task-cards-list" id="list-col-open">
+                            <!-- Tasks injected here -->
+                        </div>
+                    </div>
+                    
+                    <div class="task-column column-progress">
+                        <div class="column-header">
+                            <span class="column-badge">In Progress</span>
+                            <span class="column-count" id="count-col-progress">0</span>
+                        </div>
+                        <div class="task-cards-list" id="list-col-progress">
+                            <!-- Tasks injected here -->
+                        </div>
+                    </div>
+                    
+                    <div class="task-column column-completed">
+                        <div class="column-header">
+                            <span class="column-badge">Completed</span>
+                            <span class="column-count" id="count-col-completed">0</span>
+                        </div>
+                        <div class="task-cards-list" id="list-col-completed">
+                            <!-- Tasks injected here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Tab View -->
+            <section id="users-tab" class="tab-content">
+                <div class="view-controls">
+                    <div class="search-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="user-search-input" placeholder="Search users by name or email...">
+                    </div>
+                    <div class="filter-group">
+                        <select id="user-filter-role" class="select-input">
+                            <option value="ALL">All Roles</option>
+                            <option value="USER">End User</option>
+                            <option value="SUPPORT">Support Agent</option>
+                            <option value="ADMIN">Administrator</option>
+                        </select>
+                        <button class="btn btn-primary" id="btn-create-user">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            <span>Add User</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Users Grid with Glass cards -->
+                <div class="users-grid" id="users-cards-container">
+                    <!-- Injected dynamically -->
+                </div>
+
+                <!-- Pagination Footer -->
+                <footer class="pagination-footer">
+                    <span class="pagination-info" id="users-pagination-info">Showing 0 of 0 Users</span>
+                    <div class="pagination-controls">
+                        <button class="btn btn-outline btn-small" id="pagination-prev-btn" disabled>Previous</button>
+                        <button class="btn btn-outline btn-small" id="pagination-next-btn" disabled>Next</button>
+                    </div>
+                </footer>
+            </section>
+
+            <!-- Timeline Status Logs Tab View -->
+            <section id="timeline-tab" class="tab-content">
+                <div class="view-controls">
+                    <div class="search-box">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="logs-search-input" placeholder="Filter logs by Task ID...">
+                    </div>
+                    <div class="filter-group">
+                        <select id="log-filter-old-status" class="select-input">
+                            <option value="ALL">All Old Statuses</option>
+                            <option value="OPEN">Open</option>
+                            <option value="IN_PROGRESS">In Progress</option>
+                            <option value="COMPLETED">Completed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="timeline-container">
+                    <div class="timeline-thread" id="timeline-events-container">
+                        <!-- Logs injected here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals Container -->
+    <!-- Create / Edit Task Modal -->
+    <div class="modal-backdrop" id="modal-task">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-task-title">Create New Task</h3>
+                <button class="btn-close" id="btn-close-task-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="form-task">
+                <input type="hidden" id="task-id-field">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="task-title">Task Title <span class="required">*</span></label>
+                        <input type="text" id="task-title" required placeholder="Describe the issue briefly...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="task-desc">Description</label>
+                        <textarea id="task-desc" rows="3" placeholder="Provide troubleshooting details, steps to reproduce, or instructions..."></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="task-priority">Priority</label>
+                            <select id="task-priority" class="select-input">
+                                <option value="LOW">Low</option>
+                                <option value="MEDIUM" selected>Medium</option>
+                                <option value="HIGH">High</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="task-status">Status</label>
+                            <select id="task-status" class="select-input">
+                                <option value="OPEN" selected>Open</option>
+                                <option value="IN_PROGRESS">In Progress</option>
+                                <option value="COMPLETED">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="task-due-date">Due Date</label>
+                            <input type="date" id="task-due-date">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="task-creator">Created By User <span class="required">*</span></label>
+                            <select id="task-creator" required class="select-input">
+                                <option value="" disabled selected>Select a user...</option>
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="btn-cancel-task">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-submit-task">Save Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create / Edit User Modal -->
+    <div class="modal-backdrop" id="modal-user">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-user-title">Add User Profile</h3>
+                <button class="btn-close" id="btn-close-user-modal">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="form-user">
+                <input type="hidden" id="user-id-field">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="user-name">Full Name <span class="required">*</span></label>
+                        <input type="text" id="user-name" required placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="user-email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="user-email" required placeholder="john.doe@company.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="user-role">Role <span class="required">*</span></label>
+                        <select id="user-role" required class="select-input">
+                            <option value="USER" selected>End User</option>
+                            <option value="SUPPORT">Support Agent</option>
+                            <option value="ADMIN">Administrator</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="btn-cancel-user">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-submit-user">Save User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Core App Logic Script -->
+    <script src="js/app.js"></script>
+</body>
+</html>
